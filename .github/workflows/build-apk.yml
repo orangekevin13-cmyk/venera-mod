@@ -26,12 +26,14 @@ jobs:
 
       - name: Generate signing key
         run: |
+          # app/build.gradle 里 file(storeFile) 是相对 android/app/ 解析的
           keytool -genkeypair -v \
-            -keystore android/venera-release.jks \
+            -keystore android/app/venera-release.jks \
             -alias venera -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass venera2026 -keypass venera2026 \
             -dname "CN=Venera Mod, OU=Personal, O=Personal, L=Shanghai, ST=Shanghai, C=CN"
           printf 'storePassword=venera2026\nkeyPassword=venera2026\nkeyAlias=venera\nstoreFile=venera-release.jks\n' > android/key.properties
+          ls -l android/app/venera-release.jks
 
       - run: flutter pub get
 
