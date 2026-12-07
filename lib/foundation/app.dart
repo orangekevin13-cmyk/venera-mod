@@ -57,6 +57,9 @@ class _App {
 
   GlobalKey<NavigatorState>? mainNavigatorKey;
 
+  /// 调试用：强制走移动端的多窗口 UI（`--mobile-ui`）。
+  bool forceMobileUi = false;
+
   /// Number of tabs opened on start-up. Set with `--tabs=N`.
   int initialTabCount = 1;
 

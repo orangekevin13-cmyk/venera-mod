@@ -61,9 +61,6 @@ class _TabHostState extends State<TabHost> {
   @override
   void initState() {
     super.initState();
-    if (!App.isDesktop) {
-      return;
-    }
     final count = App.initialTabCount.clamp(1, _kMaxTabs);
     for (var i = 0; i < count; i++) {
       _tabs.add(MainTab()..built = true);
@@ -162,9 +159,7 @@ class _TabHostState extends State<TabHost> {
 
   @override
   Widget build(BuildContext context) {
-    if (!App.isDesktop) {
-      return const MainPage();
-    }
+
     final listenable = Listenable.merge([
       ..._tabs.map((e) => e.observer),
       App.tabTitleRevision,

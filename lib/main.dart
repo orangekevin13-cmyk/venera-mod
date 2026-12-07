@@ -29,6 +29,7 @@ void main(List<String> args) {
     }
   }
   var isNewWindow = args.contains('--newwin');
+  App.forceMobileUi = args.contains('--mobile-ui');
   if (runWebViewTitleBarWidget(args)) return;
   overrideIO(() {
     runZonedGuarded(() async {
