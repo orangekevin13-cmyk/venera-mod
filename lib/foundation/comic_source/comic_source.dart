@@ -5,6 +5,7 @@ import 'dart:collection';
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_qjs/flutter_qjs.dart';
 import 'package:venera/foundation/app.dart';
@@ -55,8 +56,18 @@ class ComicSourceManager with ChangeNotifier, Init {
     await JsEngine().ensureInit();
     final path = "${App.dataPath}/comic_source";
     if (!(await Directory(path).exists())) {
-      Directory(path).create();
-      return;
+      await Directory(path).create();
+    }
+    // 首次运行预置禁漫源（线路已修好），省得再手动导入
+    final builtinJm = File("$path/jm.js");
+    if (!(await builtinJm.exists())) {
+      try {
+        final data = await rootBundle.loadString("assets/sources/jm.js");
+        await builtinJm.writeAsString(data);
+        Log.info("ComicSource", "Installed builtin jm source");
+      } catch (e) {
+        Log.error("ComicSource", "Failed to install builtin jm source: $e");
+      }
     }
     await for (var entity in Directory(path).list()) {
       if (entity is File && entity.path.endsWith(".js")) {
